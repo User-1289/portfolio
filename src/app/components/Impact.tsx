@@ -14,18 +14,19 @@ const outcomes = [
     context: "Flamingo Cards · Product Lead",
   },
   {
-    category: "Experimentation",
-    value: "+75%",
-    title: "More free-trial starts",
-    description: "Increased trial starts through paywall improvements and experiments.",
-    context: "Flamingo Cards · Product experimentation",
-  },
-  {
     category: "Production engineering",
-    value: "100k+",
-    title: "Users on Flamingo Cards",
+    value: "2M+",
+    title: "Downloads at Flamingo Cards",
     description: "Built and shipped mobile features, with ownership from development through deployment.",
     context: "Flamingo Cards · Software Engineer",
+  },
+  {
+    category: "Experience",
+    value: "Early start",
+    title: "Production code at 15",
+    description: "Built and deployed internal tools on AWS as a software engineering intern at Vispero, while in high school.",
+    context: "Vispero · SWE Intern · Nov 2024 – Jun 2025",
+    compact: true,
   },
   {
     category: "Performance",
@@ -33,6 +34,7 @@ const outcomes = [
     title: "Faster app startup",
     description: "Parallelized startup tasks in a React Native app serving 50,000 users.",
     context: "Freelance · Mobile Developer",
+    compact: true,
   },
 ];
 
@@ -47,7 +49,7 @@ export default function Impact({ variant = "cards" }: { variant?: ImpactVariant 
         {outcomes.map((outcome, index) => (
           <article className={styles.item} key={outcome.category}>
             <div className={styles.category}><span className={styles.index}>0{index + 1}</span>{outcome.category}</div>
-            <p className={`${styles.value} ${index === 3 ? styles.timing : ""}`}>{outcome.value}</p>
+            <p className={`${styles.value} ${outcome.compact ? styles.timing : ""}`}>{outcome.value}</p>
             <div className={styles.copy}>
               <h3>{outcome.title}</h3>
               <p>{outcome.description}</p>

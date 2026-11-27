@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, ExternalLink } from "lucide-react";
 import ProductDemo from "./components/ProductDemo";
 import AiWork from "./components/AiWork";
+import VoiceAgent from "./components/VoiceAgent";
 import Impact from "./components/Impact";
 import Hero from "./components/Hero";
 
@@ -37,11 +38,16 @@ export default function Home() {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-header wrap">
         <a className="brand" href="#top" aria-label="Armaan Zeyad, home"><Monogram /><span className="brand-title">Armaan Zeyad</span></a>
-        <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#case-study">Case study</a><a href="#contact">Contact <ArrowDown size={13} aria-hidden="true" /></a></nav>
+        <nav aria-label="Main navigation"><a href="#experience">Experience</a><a href="#work">Work</a><a href="#case-study">Case study</a><a href="#contact">Contact <ArrowDown size={13} aria-hidden="true" /></a></nav>
       </header>
       <main id="main" className="wrap">
         <Hero email={email} github={github} />
         <Impact />
+        <section id="experience" className="section" aria-labelledby="experience-title">
+          <div className="section-title"><h2 id="experience-title">Experience<span>.</span></h2></div>
+          <ol className="timeline">{jobs.map(([dates, role, company, summary]) => <li key={dates}><span className="dates">{dates}</span><div><h3>{role} <span>· {company}</span></h3><p>{summary}</p></div></li>)}</ol>
+          <div className="stack"><h3>Stack</h3><p>TypeScript · React Native · Next.js · Node.js · Firebase · BigQuery · AWS · Docker</p></div>
+        </section>
         <section id="work" className="section" aria-labelledby="work-title">
           <div className="section-title"><h2 id="work-title">Selected work<span>.</span></h2></div>
           <div className="work-list">
@@ -62,12 +68,8 @@ export default function Home() {
               </div>
             </article>
             <AiWork />
+            <VoiceAgent />
           </div>
-        </section>
-        <section id="experience" className="section" aria-labelledby="experience-title">
-          <div className="section-title"><h2 id="experience-title">Experience<span>.</span></h2></div>
-          <ol className="timeline">{jobs.map(([dates, role, company, summary]) => <li key={dates}><span className="dates">{dates}</span><div><h3>{role} <span>· {company}</span></h3><p>{summary}</p></div></li>)}</ol>
-          <div className="stack"><h3>Stack</h3><p>TypeScript · React Native · Next.js · Node.js · Firebase · BigQuery · AWS · Docker</p></div>
         </section>
         <article className="study section" id="case-study" aria-labelledby="study-title">
           <p className="eyebrow">Case study <span>/</span> Flamingo Cards</p>
