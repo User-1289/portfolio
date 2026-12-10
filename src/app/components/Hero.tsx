@@ -6,7 +6,6 @@ export default function Hero({ email, github }: { email: string; github: string 
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.topline}>
         <p className={styles.role}>Product engineer</p>
-        <p className={styles.availability}><span aria-hidden="true" />Based in India · Open to remote roles &amp; relocation</p>
       </div>
       <h1 id="hero-title">Armaan Zeyad</h1>
       <p className={styles.lead}>I build products and help them grow.</p>
