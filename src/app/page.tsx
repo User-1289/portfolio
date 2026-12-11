@@ -5,8 +5,9 @@ import AiWork from "./components/AiWork";
 import VoiceAgent from "./components/VoiceAgent";
 import Impact from "./components/Impact";
 import Hero from "./components/Hero";
+import Neoclip from "./components/Neoclip";
 
-const email = "armaanzeyad@gmail.com";
+const email = "armaan@armaanzeyad.com";
 const github = "https://github.com/User-1289";
 const flamingo = "https://apps.apple.com/us/app/flamingo-cards-couple-games/id1537890432";
 const honest = "https://apps.apple.com/us/app/honest-questions-for-couples/id6745623597";
@@ -16,6 +17,7 @@ const jobs = [
   ["Mar – Oct 2026", "Product Lead", "Flamingo Cards", "Led a small team running paywall, pricing, and onboarding experiments."],
   ["Jan – Mar 2026", "Software Engineer", "Flamingo Cards", "Shipped mobile features and built the analytics tools behind our experiments."],
   ["Oct – Dec 2025", "Mobile Developer", "Freelance", "Parallelized startup tasks in a React Native app serving 50k users."],
+  ["Jun – Aug 2025", "Co-founder", "Neoclip", "Built inference for custom video generation workflows (face swap, object swap, lip sync) and deployed them on Baseten."],
   ["Nov 2024 – Jun 2025", "Software Engineering Intern", "Vispero", "Built a React Native library for JAWS Kiosk on Android and shipped two internal apps on AWS ECS."],
   ["Jul – Aug 2024", "Software Engineer", "Freelance", "Designed the APIs and built a chatbot SaaS that answers questions from a business’s own content."],
 ];
@@ -38,16 +40,10 @@ export default function Home() {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-header wrap">
         <a className="brand" href="#top" aria-label="Armaan Zeyad, home"><Monogram /><span className="brand-title">Armaan Zeyad</span></a>
-        <nav aria-label="Main navigation"><a href="#experience">Experience</a><a href="#work">Work</a><a href="#case-study">Case study</a><a href="#contact">Contact <ArrowDown size={13} aria-hidden="true" /></a></nav>
+        <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#impact">Impact</a><a href="#case-study">Case study</a><a href="#contact">Contact <ArrowDown size={13} aria-hidden="true" /></a></nav>
       </header>
       <main id="main" className="wrap">
         <Hero email={email} github={github} />
-        <Impact />
-        <section id="experience" className="section" aria-labelledby="experience-title">
-          <div className="section-title"><h2 id="experience-title">Experience<span>.</span></h2></div>
-          <ol className="timeline">{jobs.map(([dates, role, company, summary]) => <li key={dates}><span className="dates">{dates}</span><div><h3>{role} <span>· {company}</span></h3><p>{summary}</p></div></li>)}</ol>
-          <div className="stack"><h3>Stack</h3><p>TypeScript · React Native · Next.js · Node.js · Firebase · BigQuery · AWS · Docker</p></div>
-        </section>
         <section id="work" className="section" aria-labelledby="work-title">
           <div className="section-title"><h2 id="work-title">Selected work<span>.</span></h2></div>
           <div className="work-list">
@@ -59,6 +55,8 @@ export default function Home() {
                 <div className="project-actions"><a className="case-link" href="#case-study">Read case study <ArrowRight size={15} /></a><StoreLink href={flamingo} name="Flamingo Cards" /><ProductDemo name="Flamingo Cards" src="/work/flamingo.mp4" description="A walkthrough of the Flamingo Cards experience." /></div>
               </div>
             </article>
+            <AiWork />
+            <Neoclip />
             <article className="project">
               <Phone product="honest" alt="The Honest iPhone app for couples" />
               <div className="project-copy"><p className="eyebrow">Mobile product engineering</p><h3>Honest</h3>
@@ -67,10 +65,15 @@ export default function Home() {
                 <div className="project-actions"><StoreLink href={honest} name="Honest" /><ProductDemo name="Honest" src="/work/honest.mp4" description="Setting up a couples widget on the iPhone home screen." /></div>
               </div>
             </article>
-            <AiWork />
             <VoiceAgent />
           </div>
         </section>
+        <section id="experience" className="section" aria-labelledby="experience-title">
+          <div className="section-title"><h2 id="experience-title">Experience<span>.</span></h2></div>
+          <ol className="timeline">{jobs.map(([dates, role, company, summary]) => <li key={dates}><span className="dates">{dates}</span><div><h3>{role} <span>· {company}</span></h3><p>{summary}</p></div></li>)}</ol>
+          <div className="stack"><h3>Stack</h3><p>TypeScript · React Native · Next.js · Node.js · Go · Firebase · BigQuery · AWS · Docker · Baseten</p></div>
+        </section>
+        <Impact />
         <article className="study section" id="case-study" aria-labelledby="study-title">
           <p className="eyebrow">Case study <span>/</span> Flamingo Cards</p>
           <h2 id="study-title">How I helped increase MRR by 100% at Flamingo Cards<span>.</span></h2>

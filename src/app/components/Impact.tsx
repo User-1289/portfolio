@@ -40,7 +40,7 @@ const outcomes = [
 
 export default function Impact({ variant = "cards" }: { variant?: ImpactVariant }) {
   return (
-    <section className={`${styles.impact} ${styles[variant]}`} aria-label="Selected impact and production experience">
+    <section id="impact" className={`${styles.impact} ${styles[variant]}`} aria-label="Selected impact and production experience">
       <div className={styles.heading}>
         <h2>Impact at a glance<span>.</span></h2>
         <p>Growth, experiments, and engineering in production.</p>
